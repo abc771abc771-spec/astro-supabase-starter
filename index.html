@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<titleعواصم الشرق الاوسط</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #eef;
+    padding: 20px;
+}
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+#gameBox {
+    display: none;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+#countryName {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+#result {
+    margin-top: 15px;
+    font-size: 20px;
+    height: 24px;
+    transition: all 0.3s;
+}
+input[type="text"] {
+    padding: 8px;
+    font-size: 16px;
+    width: 200px;
+}
+.correct {
+    color: green;
+    transform: scale(1.2);
+}
+.wrong {
+    color: red;
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<h1> عواصم الشرق الاوسط</h1>
+<button id="startBtn">ابدأ اللعبة</button>
+
+<div id="gameBox">
+    <div id="countryName"></div>
+    <input type="text" id="capitalInput" placeholder="اكتب العاصمة هنا">
+    <button id="checkBtn">تحقق</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const countries = [
+    {name: "المملكة العربية السعودية", capital: "الرياض"},
+    {name: "الإمارات العربية المتحدة", capital: "أبو ظبي"},
+    {name: "عُمان", capital: "مسقط"},
+    {name: "الكويت", capital: "الكويت"},
+    {name: "قطر", capital: "الدوحة"},
+    {name: "البحرين", capital: "المنامة"},
+    {name: "اليمن", capital: "صنعاء"},
+    {name: "الأردن", capital: "عمان"},
+    {name: "لبنان", capital: "بيروت"},
+    {name: "سوريا", capital: "دمشق"},
+    {name: "العراق", capital: "بغداد"},
+    {name: "فلسطين", capital: "القدس"},
+    {name: "مصر", capital: "القاهرة"},
+    {name: "إيران", capital: "طهران"},
+    {name: "تركيا", capital: "أنقرة"},
+    {name: "ليبيا", capital: "طرابلس"},
+    {name: "قبرص", capital: "نيقوسيا"},
+    {name: "السودان", capital: "الخرطوم"},
+    {name: "أفغانستان", capital: "كابل"},
+    {name: "باكستان", capital: "إسلام آباد"},
+    {name: "موريتانيا", capital: "نواكشوط"},
+    {name: "الجزائر", capital: "الجزائر"},
+    {name: "تونس", capital: "تونس"},
+    {name: "المغرب", capital: "الرباط"},
+    {name: "جيبوتي", capital: "جيبوتي"},
+    {name: "الصومال", capital: "مقديشو"},
+    {name: "جزر القمر", capital: "موروني"},
+
+
+    
+    
+];
+
+let currentIndex = 0;
+
+const startBtn = document.getElementById("startBtn");
+const gameBox = document.getElementById("gameBox");
+const countryName = document.getElementById("countryName");
+const capitalInput = document.getElementById("capitalInput");
+const checkBtn = document.getElementById("checkBtn");
+const result = document.getElementById("result");
+
+startBtn.addEventListener("click", () => {
+    startBtn.style.display = "none";
+    gameBox.style.display = "block";
+    showCountry();
+});
+
+function showCountry() {
+    if (currentIndex >= countries.length) {
+        countryName.innerText = "لقد أنهيت جميع الدول! 🎉";
+        capitalInput.style.display = "none";
+        checkBtn.style.display = "none";
+        result.innerText = "";
+        return;
+    }
+    countryName.innerText = countries[currentIndex].name;
+    capitalInput.value = "";
+    result.innerText = "";
+}
+
+checkBtn.addEventListener("click", () => {
+    const answer = capitalInput.value.trim();
+    if (answer === "") return;
+    if (answer.toLowerCase() === countries[currentIndex].capital.toLowerCase()) {
+        result.innerText = "إجابة صحيحة ✅";
+        result.className = "correct";
+        currentIndex++;
+        setTimeout(showCountry, 600); // انيميشن خفيف قبل الانتقال
+        setTimeout(showCountry, 600); // انيميشن خفيف قبل الانتقال
+    } else {
+        result.innerText = "إجابة خاطئة ❌ حاول مرة أخرى";
+        result.className = "wrong";
+    }
+});
+</script>
+
+</body>
+</html>
